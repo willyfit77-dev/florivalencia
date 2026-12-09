@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlorIA S.L. | Flores · Arte · Inteligencia Artificial en Valencia</title>
+    <style>
+        :root {
+            --verde-bosque: #1e3f20;
+            --verde-salvia: #345e37;
+            --crema-fondo: #f9f7f2;
+            --dorado-suave: #c5a059;
+            --texto-oscuro: #22252a;
+            --blanco: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--crema-fondo); color: var(--texto-oscuro); line-height: 1.6; }
+        
+        .promo-banner {
+            background-color: var(--verde-bosque);
+            color: var(--blanco);
+            text-align: center;
+            padding: 9px 15px;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--dorado-suave);
+        }
+        header {
+            background-color: var(--blanco);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo-box { display: flex; flex-direction: column; }
+        .logo-title { font-size: 2rem; font-weight: 800; color: var(--verde-bosque); line-height: 1; }
+        .logo-title span { color: var(--dorado-suave); }
+        .logo-sub { font-size: 0.65rem; letter-spacing: 1.5px; color: #666; margin-top: 3px; }
+        nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--texto-oscuro); font-weight: 600; font-size: 0.95rem; }
+        nav a:hover { color: var(--dorado-suave); }
+        .cart-btn {
+            background-color: var(--verde-bosque);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(rgba(30, 63, 32, 0.78), rgba(30, 63, 32, 0.78)), 
+                        url('https://unsplash.com') center/cover;
+            color: var(--blanco);
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero-content { max-width: 780px; margin: 0 auto; }
+        .pill {
+            background-color: rgba(255, 255, 255, 0.18);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid var(--dorado-suave);
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero p { font-size: 1.1rem; margin-bottom: 30px; color: #e9ecef; }
+        .hero-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn-primary { background-color: var(--dorado-suave); color: var(--blanco); padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        .btn-secondary { background-color: transparent; color: var(--blanco); padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: bold; border: 2px solid var(--blanco); }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            padding: 50px 5%;
+            background-color: var(--blanco);
+        }
+        .feature-card { background-color: var(--crema-fondo); padding: 25px; border-radius: 10px; text-align: center; border-top: 4px solid var(--dorado-suave); }
+        .feature-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+        .feature-card h3 { color: var(--verde-bosque); margin-bottom: 8px; font-size: 1.1rem; }
+
+        .catalog { padding: 60px 5%; }
+        .catalog h2 { text-align: center; font-size: 2.1rem; color: var(--verde-bosque); margin-bottom: 10px; }
+        .section-desc { text-align: center; max-width: 700px; margin: 0 auto 40px; color: #555; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 25px; }
+        .product-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: 12px; left: 12px;
+            background-color: var(--verde-bosque);
+            color: var(--blanco);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-offer { background-color: var(--dorado-suave); }
+        .product-card img { width: 100%; height: 210px; object-fit: cover; }
+        .product-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .category { font-size: 0.78rem; text-transform: uppercase; color: var(--dorado-suave); font-weight: bold; }
+        .product-body h3 { color: var(--verde-bosque); margin: 5px 0 10px; font-size: 1.15rem; }
+        .product-body p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .price { font-size: 1.35rem; font-weight: 800; color: var(--verde-bosque); }
+        .free-ship { font-size: 0.78rem; background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+        .add-btn {
+            width: 100%; padding: 11px;
+            background-color: var(--verde-bosque);
+            color: var(--blanco);
+            border: none; border-radius: 6px;
+            font-weight: bold; cursor: pointer;
+        }
+        .add-btn:hover { background-color: var(--dorado-suave); }
+
+        .cart-sidebar {
+            display: none;
+            position: fixed;
+            top: 0; right: 0;
+            width: 380px; max-width: 100%;
+            height: 100vh;
+            background: var(--blanco);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            z-index: 200;
+            padding: 25px;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--crema-fondo); padding-bottom: 12px; }
+        .close-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #666; }
+        .cart-items { flex-grow: 1; overflow-y: auto; margin: 15px 0; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        .remove-btn { color: #d9534f; background: none; border: none; cursor: pointer; font-weight: bold; margin-left: 8px; }
+        .coupon-box { display: flex; gap: 6px; margin-bottom: 6px; }
+        .coupon-box input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        .coupon-box button { padding: 8px 14px; background-color: var(--dorado-suave); color: var(--blanco); border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .feedback-msg { font-size: 0.82rem; margin-bottom: 10px; font-weight: 600; }
+        .delivery-box { margin-bottom: 12px; font-size: 0.85rem; }
+        .delivery-box select { width: 100%; padding: 7px; margin-top: 4px; border-radius: 5px; border: 1px solid #ccc; }
+        .totals p { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+        .totals h4 { display: flex; justify-content: space-between; font-size: 1.2rem; color: var(--verde-bosque); border-top: 1px solid #ddd; padding-top: 8px; margin-top: 6px; }
+        .payment-info { font-size: 0.78rem; color: #666; text-align: center; margin: 10px 0; }
+        .checkout-btn { width: 100%; padding: 13px; background-color: var(--verde-bosque); color: var(--blanco); border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+
+        footer {
+            background-color: var(--verde-bosque);
+            color: var(--blanco);
+            padding: 50px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+        .footer-col h4 { color: var(--dorado-suave); margin-bottom: 12px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { color: #e9ecef; text-decoration: none; display: block; margin-bottom: 8px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        🌿 OFERTA DE BIENVENIDA: Usa el código <strong>FLORIA15</strong> y obtén un <strong>-15% DTO</strong> en tu primer ramo diseñado con IA · Envío GRATIS en pedidos &gt; 50 €
+    </div>
+
+    <header>
+        <div class="logo-box">
+            <span class="logo-title">Flor<span>IA</span></span>
+            <span class="logo-sub">FLORES · ARTE · INTELIGENCIA ARTIFICIAL</span>
+        </div>
+        <nav>
+            <a href="#propuesta">Propuesta IA</a>
+            <a href="#catalogo">Catálogo y Ofertas</a>
+            <a href="#empresas">Empresas B2B</a>
+            <a href="#contacto">Tienda Valencia</a>
+            <button class="cart-btn" onclick="toggleCart()">🛒 Cesta (<span id="cart-count">0</span>)</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="pill">Calle Joan Baptista Vives, 14 · L'Olivereta, Valencia</span>
